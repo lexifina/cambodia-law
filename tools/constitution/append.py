@@ -973,5 +973,123 @@ def write_dir(d, files):
     print(f'{d.parent.name}/{d.name}: {len(files)} files')
 
 
-if __name__ == '__main__':
+# ---------------------------------------------------------------------------------------------------------------
+# Reference texts named by Article 31: the Charter of the United Nations and the Universal Declaration of Human
+# Rights (English, from un.org; Khmer is not a United Nations official language).
+#
+#     python -X utf8 tools/constitution/append.py --international
+#
+# Fetches both pages and writes international/charter-of-the-united-nations/ (preamble, art-001 ... art-111,
+# chapters.md with the Chapter headings, note-on-amendments.md: the United Nations' note on the amendments to
+# Articles 23, 27, 61 and 109) and international/universal-declaration-of-human-rights/ (preamble, art-001 ...
+# art-030). Each unit must occur in the page text and the units joined must equal it ("N/N"). Commit each on its
+# own: Kind: reference; author date clamped to 1970-01-01 (true dates: Charter in force 1945-10-24, UDHR adopted
+# 1948-12-10).
+# ---------------------------------------------------------------------------------------------------------------
+import html as _html
+import urllib.request as _ur
+
+INTL = {
+    'charter-of-the-united-nations': 'https://www.un.org/en/about-us/un-charter/full-text',
+    'universal-declaration-of-human-rights': 'https://www.un.org/en/about-us/universal-declaration-of-human-rights',
+}
+_BLOCK = r'</?(?:p|div|br|h[1-6]|li|ul|ol|tr|td|th|table|section|article|header|footer|nav)[^>]*>'
+
+
+def _page_text(raw):
+    s = raw.decode('utf-8', 'replace')
+    s = re.sub(r'(?is)<(script|style)\b.*?</\1>', '', s)
+    s = re.sub(r'(?i)' + _BLOCK, '\n', s)
+    s = _html.unescape(re.sub(r'<[^>]+>', '', s)).replace(' ', ' ')
+    return '\n'.join(line.strip() for line in s.split('\n') if line.strip())
+
+
+def _units(name, t):
+    files = {}
+    if name.startswith('charter'):
+        a = t.index('\nPreamble\n') + 1
+        b = t.index('\nMain Bodies\n', a)
+        body = t[a:b]
+        note = body.index('Note on Amendments to Articles')
+        main_, notes = body[:note], body[note:]
+        heads = []
+        parts = re.split(r'\n(?=Article \d+\n)', main_)
+        pre = [x for x in parts[0].split('\n')[1:]]
+        pend = [x for x in pre if re.match(r'^Chapter [IVX]+:', x)]
+        files['preamble'] = '# Preamble\n\n' + '\n\n'.join(x for x in pre if x not in pend) + '\n'
+        for p in parts[1:]:
+            lines = p.split('\n')
+            n = int(lines[0].split()[1])
+            heads += ['- %s (before Article %d)' % (h, n) for h in pend]
+            pend = [x for x in lines[1:] if re.match(r'^Chapter [IVX]+:', x)]
+            files['art-%03d' % n] = '# %s\n\n%s\n' % (lines[0], '\n\n'.join(x for x in lines[1:] if x not in pend))
+        files['chapters'] = '# Chapters\n\n' + '\n'.join(heads) + '\n'
+        nl = notes.split('\n')
+        files['note-on-amendments'] = '# %s\n\n%s\n' % (nl[0], '\n\n'.join(nl[1:]))
+        order = ['preamble'] + sorted(k for k in files if k.startswith('art-')) + ['note-on-amendments']
+        strip = r'(?m)^(Preamble|Article \d+|Chapter [IVX]+:.*|Note on Amendments to Articles.*)$'
+    else:
+        a = t.index('\nPreamble\n') + 1
+        b = t.index('\nUniversal Declaration of Human Rights (UDHR)', a)
+        body = t[a:b]
+        parts = re.split(r'\n(?=Article \d+\n)', body)
+        files['preamble'] = '# Preamble\n\n' + '\n\n'.join(parts[0].split('\n')[1:]) + '\n'
+        for p in parts[1:]:
+            head, _, txt = p.partition('\n')
+            files['art-%03d' % int(head.split()[1])] = '# %s\n\n%s\n' % (head, '\n\n'.join(txt.split('\n')))
+        order = ['preamble'] + sorted(k for k in files if k.startswith('art-'))
+        strip = r'(?m)^(Preamble|Article \d+)$'
+    src = re.sub(r'\s+', ' ', re.sub(strip, '', body)).strip()
+    got = [re.sub(r'\s+', ' ', files[k].split('\n', 1)[1]).strip() for k in order]
+    ok = sum(1 for g in got if g in src)
+    return files, ok, len(order), ' '.join(got) == src
+
+
+INTL_README = {
+    'charter-of-the-united-nations': """# Charter of the United Nations
+
+Reference text named by the Constitution, Article 31 ("the United Nations Charter"). It is not Cambodian
+legislation.
+
+- Signed at San Francisco 1945-06-26; in force 1945-10-24. Cambodia: member of the United Nations since 1955.
+- Text: English, one of the Charter's five equally authentic languages, from the United Nations ({url}),
+  retrieved {day}; as amended (Articles 23, 27, 61, 109), with the United Nations' note on the amendments.
+- One file per unit: preamble, Articles 1-111, chapters.md (Chapter headings), note-on-amendments.md.
+- Source page sha256: {sha}
+""",
+    'universal-declaration-of-human-rights': """# Universal Declaration of Human Rights
+
+Reference text named by the Constitution, Article 31 ("the Universal Declaration of Human Rights"). It is not
+Cambodian legislation.
+
+- Adopted by the United Nations General Assembly, resolution 217 A (III), Paris, 1948-12-10.
+- Text: English, from the United Nations ({url}), retrieved {day}. Khmer is not a United Nations official
+  language.
+- One file per unit: preamble (with the proclamation) and Articles 1-30.
+- Source page sha256: {sha}
+""",
+}
+
+
+def international():
+    import datetime
+    import hashlib as _h
+    root = Path(__file__).resolve().parents[2]
+    for name, url in INTL.items():
+        raw = _ur.urlopen(_ur.Request(url, headers={'User-Agent': 'Mozilla/5.0'}), timeout=120).read()
+        files, ok, n, equal = _units(name, _page_text(raw))
+        print('%s: %d/%d units match; whole text equal: %s' % (name, ok, n, equal))
+        if ok != n or not equal:
+            sys.exit(1)
+        files['README'] = INTL_README[name].format(url=url, day=datetime.date.today().isoformat(),
+                                                   sha=_h.sha256(raw).hexdigest())
+        d = root / 'international' / name
+        d.mkdir(parents=True, exist_ok=True)
+        for k, v in files.items():
+            (d / (k + '.md')).write_text(v, encoding='utf-8', newline='\n')
+
+
+if __name__ == '__main__' and '--international' in sys.argv:
+    international()
+elif __name__ == '__main__':
     main()
