@@ -10,3 +10,4 @@
 - Record: <https://data.opendevelopmentcambodia.net/laws_record/1985-sub-degree-on-the-management-and-administration-of-agricultural-land>
 
 - `en/`: English translation (not official; only the Khmer text is authentic), from <https://data.opendevelopmentmekong.net/dataset/db08622f-5677-4016-8b8e-62819dbb77fd/resource/37e838c0-1a8a-44c2-bd01-8de4314bc0ac/download/d3512550-e7ee-46e7-ae04-1d4c67209aae.pdf>
+- `km/`: Khmer, the authentic text, converted from the PDF's Limon-font text layer with a fixed character table (not OCR; see REPRODUCE.md), from <https://data.opendevelopmentmekong.net/dataset/db08622f-5677-4016-8b8e-62819dbb77fd/resource/60507078-4aca-4811-b070-ce2ed256b4a9/download/1b4dbb16-2327-45fc-b06d-03d3b206f930.pdf>
