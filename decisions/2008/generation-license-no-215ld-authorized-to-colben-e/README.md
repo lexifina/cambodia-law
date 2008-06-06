@@ -9,3 +9,4 @@
 - Record: <https://data.opendevelopmentcambodia.net/laws_record/generation-license-no-215ld-authorized-to-colben-energy-cambodia-ppsez-limited-for-providing-electr>
 
 - `en/`: English translation (not official; only the Khmer text is authentic), from <https://data.opendevelopmentmekong.net/dataset/315c6f7d-caef-4a7e-bca7-189a86e1ab29/resource/cd40dfa6-8153-4bc1-8131-707b603eec45/download/eacgenerationlicenseno21506.06.2008.pdf>
+- `km/`: Khmer, the authentic text, converted from the PDF's Limon-font text layer with a fixed character table (not OCR; see REPRODUCE.md), from <https://data.opendevelopmentmekong.net/dataset/315c6f7d-caef-4a7e-bca7-189a86e1ab29/resource/cd40dfa6-8153-4bc1-8131-707b603eec45/download/eacgenerationlicenseno21506.06.2008.pdf>
