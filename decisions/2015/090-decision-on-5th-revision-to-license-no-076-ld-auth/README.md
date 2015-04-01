@@ -10,3 +10,4 @@
 - Record: <https://data.opendevelopmentcambodia.net/laws_record/decision-on-5th-revision-to-lincense-no-076-ld-authorized-to-udong-power-supply-enterprise-for-prov>
 
 - `en/`: English translation (not official; only the Khmer text is authentic), from <https://data.opendevelopmentmekong.net/dataset/b6c1e60e-eb92-4eec-a871-998ef4bcb279/resource/f3907913-37eb-4fe2-9bd5-a876fcb58a73/download/eacdecisiononfifthrevisionno07601.04.2015.pdf>
+- `km/`: Khmer, the authentic text, converted from the PDF's Limon-font text layer with a fixed character table (not OCR; see REPRODUCE.md), from <https://data.opendevelopmentmekong.net/dataset/b6c1e60e-eb92-4eec-a871-998ef4bcb279/resource/f3907913-37eb-4fe2-9bd5-a876fcb58a73/download/eacdecisiononfifthrevisionno07601.04.2015.pdf>
