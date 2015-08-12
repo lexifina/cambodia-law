@@ -1,0 +1,6 @@
+Unofficial Translation on 19 August, 2015
+LAW ON
+ASSOCIATIONS AND NON-GOVERNMENTAL ORGANIZATIONS
+***
+CHAPTER 1
+General Provisions
