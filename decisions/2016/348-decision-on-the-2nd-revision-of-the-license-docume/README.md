@@ -10,3 +10,4 @@
 - Record: <https://data.opendevelopmentcambodia.net/laws_record/0fc48722-2137-4244-a381-369ee9bf3ab7>
 
 - `en/`: English translation (not official; only the Khmer text is authentic), from <https://data.opendevelopmentmekong.net/dataset/338908fe-eebe-4231-bb27-3bbdfb96ea49/resource/47ff2af1-2b13-41bc-8733-1691278e29b9/download/eacdecisiononsecondrevisionno26415.06.2016.pdf>
+- `km/`: Khmer, the authentic text, converted from the PDF's Limon-font text layer with a fixed character table (not OCR; see REPRODUCE.md), from <https://data.opendevelopmentmekong.net/dataset/338908fe-eebe-4231-bb27-3bbdfb96ea49/resource/47ff2af1-2b13-41bc-8733-1691278e29b9/download/eacdecisiononsecondrevisionno26415.06.2016.pdf>
