@@ -10,3 +10,4 @@
 - Record: <https://data.opendevelopmentcambodia.net/laws_record/decision-on-the-sixth-revision-of-the-license-document-no-066-ld-dated-oct-07-2003-of-pean-rt-techn>
 
 - `en/`: English translation (not official; only the Khmer text is authentic), from <https://data.opendevelopmentmekong.net/dataset/4a86e5a4-0222-4f24-a51d-d24c30492cba/resource/1dafefd5-a95c-4f06-9ba5-ed8126120266/download/eacdecisiononsixthrevisionno06615.06.2016.pdf>
+- `km/`: Khmer, the authentic text, converted from the PDF's Limon-font text layer with a fixed character table (not OCR; see REPRODUCE.md), from <https://data.opendevelopmentmekong.net/dataset/4a86e5a4-0222-4f24-a51d-d24c30492cba/resource/1dafefd5-a95c-4f06-9ba5-ed8126120266/download/eacdecisiononsixthrevisionno06615.06.2016.pdf>
