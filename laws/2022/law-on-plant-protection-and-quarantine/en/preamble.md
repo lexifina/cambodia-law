@@ -1,0 +1,9 @@
+KINGDOM OF CAMBODIA
+Nation Religion King
+LAW
+ON
+PLANT PROTECTION AND QUARANTINE
+Promulgated by the Royal Kram No NS/RKM/0522/004
+On 3 May 2022
+CHAPTER 1
+General Provision
