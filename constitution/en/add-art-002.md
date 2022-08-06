@@ -1,3 +1,3 @@
 # Additional provision, Art. 2
-At the commencement of each term, the National Assembly, presided over by the oldest Member of the National Assembly may, before starting its work and after deciding on the validity of the mandate of each Member, adopt any constitutional text or any law in order to achieve the goal as stipulated in Article 1.
-After any such amendments or laws have been adopted by the National Assembly, the oldest Member of the National Assembly shall immediately take all steps according to the specified procedures to have those amendments promulgated and come into force.
+At the beginning of each legislature, the National Assembly under the presidency of its most senior member, before starting its works and after the validation of each member’s mandate, can proceed to adopt the texts of constitutional or legislative nature within the objective stipulated in the aforementioned Article 1.
+After their adoption by the National Assembly, the most senior member must immediately take cognizance of these texts in accordance with the procedure reserved for them, until their promulgation and coming into force.

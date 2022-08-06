@@ -1,7 +1,6 @@
 # Preamble
-WE, THE PEOPLE OF CAMBODIA,
-Being the heirs of a great civilization, a prosperous, powerful, large and glorious nation whose prestige radiated like a diamond;
-Having endured suffering and destruction and having experienced a tragic decline in the course of last two decades;
-Have awakened to stand up with resolute determination and commitment to strengthen our national unity, to preserve and defend Cambodia's territory and its precious sovereignty and the prestige of Angkor civilization, to build the nation up to again be an "Island of Peace" based on a liberal multi-party-democratic system, to guarantee human rights and the respect of law, and to be responsible for progressively developing the prosperity and glory of our nation.
-WITH THIS RESOLUTE WILL,
-We inscribe the following as the Constitution of the Kingdom of Cambodia:
+WE, THE KHMER PEOPLE,
+Having had a great civilization, a prosperous and glorious Nation extending over a vast territory, a prestige glittering like a diamond;
+Having fallen into a terrifying abyss for the two last decades when we have been undergoing terrible sufferings and demeaning sufferings and disasters of the most regrettable way;
+In a burst of consciousness, rising up with a resolute determination in order to unite, to strengthen the national unity, to defend the Cambodian territory, to preserve the precious sovereignty and the marvelous civilization of ANGKOR, to rebuild the Nation to become once again an “Oasis of Peace” based on the system of a liberal multi-party democracy, to guarantee human rights, to ensure the respect of law, to be highly responsible for the destiny of the Nation forever evolving toward progress, development and prosperity. MOTIVATED BY THIS UNSHAKEABLE WILL,
+We inscribe in the Constitution of the Kingdom of Cambodia, as follows:

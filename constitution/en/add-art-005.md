@@ -1,3 +1,3 @@
 # Additional provision, Art. 5
-The package voting shall be conducted without debate or discussion and no explanation is required after the result of the package voting is released.
-Members of the National Assembly may only vote, in favour of or against the package list submitted by the oldest Member of the National Assembly. The package voting shall be conducted by a show of hands.
+No debate is possible during the proceedings of the package vote, neither any explanation is possible after the proclamation of this vote result.
+The National Assembly’s Members vote in favor of or against this single list, proposed by its most senior member. The vote is done by a show of hands.

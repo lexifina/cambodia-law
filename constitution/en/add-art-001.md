@@ -1,2 +1,2 @@
 # Additional provision, Art. 1
-This Constitutional Law aims, in accordance with the basic principles of a liberal multi-party democracy, to facilitate the efficient functioning of national institutions in unusual circumstances requiring urgent action.
+This constitutional law aims at ensuring, under all circumstances, the good functioning of the national institutions while respecting the basic principles of a liberal multi-party democracy, according to the state of necessity.

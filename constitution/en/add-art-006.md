@@ -1,3 +1,3 @@
-# Additional provision, Art. 6 (New (As amended March 2006))
-The package vote requires adoption by an absolute majority vote of all Members of the National Assembly.
-In the event that the first round of voting is not successful, the same procedure shall be applied to the next round.
+# Additional provision, Art. 6 (new)
+The package vote shall be done at the absolute majority of all the National Assembly’s Members.
+in case the vote at the first ballot is not decisive, the same procedure shall apply to the following ballots.
