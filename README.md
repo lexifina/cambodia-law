@@ -59,6 +59,7 @@ Each day's treaty actions are credited to that day's batch (`UN Treaty Collectio
 - It also checks that every commit's trailers parse, that there are no merge commits, that commit dates never go backwards along `main` and that nothing is dated in the future.
 - `tools/build.py` writes the history from the corpus in one pass; the same corpus gives the same commit hashes. [`REPRODUCE.md`](REPRODUCE.md) records that the checks have not yet been run for this build and that no second build has been compared.
 - The Constitution's wording is the source's: only the PDF's line wraps were joined, and the text was split into one file per article.
+- [vulnerabilities/](vulnerabilities/): possible drafting mistakes in this law, found by global-law's detectors and checked by hand. Not run yet.
 
 ## What it does not show
 
@@ -81,6 +82,10 @@ Each day's treaty actions are credited to that day's batch (`UN Treaty Collectio
 See [`LICENSE`](LICENSE). The Constitution and translations of it are not protected by copyright in Cambodia (Law on Copyright and Related Rights, 2003, Article 10(a) and (d)); the treaty entries are facts, and Wikidata is CC0 1.0. The history, commit messages, tables and tools are CC0 1.0.
 
 No AI model wrote, translated or corrected legal text; the scripts were written by an AI model (see [`REPRODUCE.md`](REPRODUCE.md)).
+
+## Visualisations
+
+- [visualisations/](visualisations/): charts drawn from this repository. Not drawn yet.
 
 ## More
 
