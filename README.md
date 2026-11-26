@@ -65,7 +65,7 @@ Each day's treaty actions are credited to that day's batch (`UN Treaty Collectio
 
 ## What it does not show
 
-- **Khmer text set in legacy fonts or scanned.** Many published Khmer PDFs use Limon/ABC fonts or have no text layer; those are held (no OCR), so those instruments appear only in English, or not at all. Circulars, instructions, notifications, letters, policies and plans are left out.
+- **Khmer text that is scanned or set in non-Limon legacy fonts.** Khmer PDFs in Limon fonts are converted to Unicode with a fixed character table (`Text-source: legacy-font conversion`); scans and other legacy fonts are held (no OCR), so those instruments appear only in English, or not at all. Circulars, instructions, notifications, letters, policies and plans are left out.
 - **Amendments after February 2008**, among them those of 2014, 2018 and 2022, and any history of the Constitution before that edition.
 - **Consolidated texts.** Each instrument is filed as published; amending laws are their own folders, not merged into the law they amend.
 - **Treaty texts, and treaties not deposited with the UN Secretary-General.** Only the names, kinds of action and dates are copied.

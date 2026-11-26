@@ -25,10 +25,11 @@ Each instrument folder holds:
 - `en/`: an English translation, laid out the same way. English translations are not official;
 - `README.md`: the kind, number, promulgation and in-force dates, and the source of each text.
 
-The Khmer text is taken only when the publisher's PDF carries real Khmer Unicode. Many Khmer PDFs are set in legacy
-fonts (Limon, ABC) whose text layer is Latin letters standing for Khmer glyphs, or are scans with no text layer;
-those are held, not converted and not OCRed, and their instrument appears only through its English translation
-when there is one.
+The Khmer text is taken from the publisher's PDF text layer. Where that PDF is set in a Limon-family legacy font
+(its text layer is Latin letters standing for Khmer glyphs), each run of Limon-font text is converted to Khmer
+Unicode with a fixed character table, in its own commit with the trailer `Text-source: legacy-font conversion`
+(see REPRODUCE.md). PDFs in other legacy fonts (ABC and others) and scans with no text layer are held, not OCRed;
+their instrument appears only through its English translation when there is one.
 
 ## Dates
 

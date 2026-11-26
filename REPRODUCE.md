@@ -21,6 +21,20 @@ OCRed. Page numbers are dropped; line breaks are the PDF's. Articles are split a
 line holding only `N.` (the Civil Code's layout), taking only numbers in sequence; a text with fewer than two
 articles found is filed whole as `text.md`.
 
+**Khmer in Limon fonts (from 2026-11-26).** `kh_limon.py` streams every other Khmer PDF; one whose first 256 KB
+holds images and no font is dropped there as a scan. In the rest, each text span is classed by its font name: runs in
+Limon-family fonts (LimonS1, LimonR1, LmnTT, ...) are converted to Khmer Unicode with the Limon table and cluster
+reordering of KhmerConverter (Khmer Software Initiative, khmeros.info; github.com/olivierberten/KhmerConverter at
+ef262e9, GPL; `fontdata.xml` and `unicodeReorder.py`, ported to Python 3 unchanged in logic); other spans are kept as
+they are. A PDF is converted only with at least 1,000 Limon-font characters and other legacy fonts (ABC and others)
+under 1% of that; the rest are held. This is a fixed character mapping, not OCR. It was checked against independent
+Unicode copies on Wikisource: the Constitution (156 articles, 37,900 characters) matches 99.64% of characters and
+the Civil Code articles Wikisource holds (1-6, about 5,000 characters) 99.09%, counting subscript ta (្ត) and
+subscript da (្ដ) as one (Limon has one glyph for both; the conversion writes ្ត) and leaving out two articles per
+text where the split caught a foreword or table of contents. Without those two adjustments the raw figures are
+92.6% and 26.7%. Each converted text is its own commit, after the English one on the same day, with the trailers
+`Text-source: legacy-font conversion` and `Conversion:`.
+
 **Dates.** One commit per instrument, at 12:00 Asia/Phnom_Penh on ODC's recorded effective date
 (`In-force-basis: effective-date`), or on the promulgation or signature date when no later effective date is
 recorded (`In-force-basis: promulgation`). Records without a valid date are held. ODC's editions of the
