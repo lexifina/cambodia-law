@@ -1,0 +1,31 @@
+{
+  "corpus": "kh/national/acts",
+  "name": "Cambodian law: the Constitution, laws, royal decrees, sub-decrees, prakas and decisions of Cambodia, in Khmer where the published PDF carries real Khmer Unicode text, and in English translation",
+  "label": "Cambodia",
+  "language": "km",
+  "languages": [
+    "km",
+    "en"
+  ],
+  "dates": {
+    "commit": "in-force",
+    "other_trailers": [
+      "In-force-basis",
+      "Promulgated",
+      "Document-number",
+      "Source",
+      "Kind"
+    ],
+    "time": "12:00 Asia/Phnom_Penh (UTC+7)"
+  },
+  "in_force_trailer": "In-force",
+  "has_future_branch": false,
+  "author": "the instrument itself (its kind and number)",
+  "citation": {
+    "file": "((?:constitution-texts|laws|royal-decrees|sub-decrees|prakas|decisions)/[0-9]{4}/[^/]+|constitution)/(?:km|en)/art-0*([0-9]+)\\.md",
+    "cites": "(Article|មាត្រា)\\s*{n}\\b"
+  },
+  "sources": [
+    "https://data.opendevelopmentcambodia.net/laws_record"
+  ]
+}

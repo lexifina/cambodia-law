@@ -1,8 +1,46 @@
 # How this repository was made (Cambodia)
 
+## Laws, codes, royal decrees, sub-decrees, prakas and decisions (from 2026-11-26)
+
+**Source.** Open Development Cambodia's law records (CKAN, `https://data.opendevelopmentcambodia.net/api/3/action/package_search?fq=type:laws_record`):
+4,336 records, of which the runner keeps those whose spatial range is Cambodia (`kh`), whose kind is a law, code,
+amendment, constitutional law, royal decree, sub-decree, prakas or decision, and whose status is not draft, under
+negotiation or cancelled (2,686 records, 2,909 Khmer or English PDFs). Circulars, instructions, notifications,
+letters, policies, strategies and plans are left out.
+
+The official hosts were tried first and refuse this machine: ocm.gov.kh, senate.gov.kh, moj.gov.kh and ccc.gov.kh
+answer every request, robots.txt included, with a WAF "Request Rejected" page; national-assembly.org.kh and
+cambodiaconstitution.gov.kh do not resolve; cdc.gov.kh answered 520. pressocm.gov.kh (the Council of Ministers'
+press unit) is open, but its decree posts are mostly page images; it is not used.
+
+**Text.** Each PDF's own text layer, read with PyMuPDF, without OCR and without correction. A Khmer text is taken
+only when it is real Khmer Unicode (more Khmer than Latin letters, and common legal words such as មាត្រា and ច្បាប់
+found as Unicode). Khmer PDFs set in legacy fonts (Limon, ABC: the text layer is Latin letters standing for Khmer
+glyphs, e.g. `rdæb,evNI` for រដ្ឋប្បវេណី) and scans without a text layer are held: they are not converted and not
+OCRed. Page numbers are dropped; line breaks are the PDF's. Articles are split at `Article N` / `មាត្រា N` or at a
+line holding only `N.` (the Civil Code's layout), taking only numbers in sequence; a text with fewer than two
+articles found is filed whole as `text.md`.
+
+**Dates.** One commit per instrument, at 12:00 Asia/Phnom_Penh on ODC's recorded effective date
+(`In-force-basis: effective-date`), or on the promulgation or signature date when no later effective date is
+recorded (`In-force-basis: promulgation`). Records without a valid date are held. ODC's editions of the
+Constitution itself are held: their recorded date is the 1993 promulgation, not the edition's.
+
+**Runner** (`scripts/cambodia-law/runner/` in Lexifina's workspace): `kh_meta.py` reads the CKAN metadata;
+`kh_fetch.py` downloads each PDF (one request in flight, about a second apart, rising to five only while there are
+no errors; 429/503 pause it; a 403 stops it), keeps its text verdict and text, and deletes the PDF; `kh_build.py`
+appends the commits to `main` with `git fast-import` and pushes fast-forward only, checking each push with
+`git ls-remote`. The first commit of this build is a pure rename of `constitution/*.md` to `constitution/en/`.
+
+**Held** (counts at the last build are in the runner's state): Khmer PDFs in legacy fonts; scans; records with no
+Khmer or English PDF on ODC's hosts; records without a date. **Case law**: none is published openly; the
+Constitutional Council's site (ccc.gov.kh) refuses this machine, so there is no case-law repository.
+
+## Constitution, treaties and Wikidata (first build, 2026-10-30)
+
 This file is written by the build on 2026-10-30, the day the source data was retrieved.
 
-## Sources
+### Sources
 
 | Source | Address | Retrieved | Licence |
 | --- | --- | --- | --- |
@@ -12,7 +50,7 @@ This file is written by the build on 2026-10-30, the day the source data was ret
 
 Every word of law in this repository comes from these sources. Lexifina reads them and records each act's dated versions, and the laws that made each change, in one corpus file. This repository is built from that file.
 
-## What is in it
+### What is in it
 
 | Act | Title | Versions | Span |
 | --- | --- | ---: | --- |
@@ -34,13 +72,13 @@ Other counts:
 - 50 laws in the record.
 - 101 tags.
 
-## Dates
+### Dates
 
 Each commit is dated at noon (Asia/Phnom_Penh) on the day the change took effect. The other dates, enacted and published, are trailers.
 
 When a law gives no date of its own, the default rule applies: No single commencement rule is applied: each version is dated by the event date its source records (treaty action date, last-modified day of a Wikidata item, or the compilation date of the Senate edition). https://treaties.un.org/
 
-## How the history is built
+### How the history is built
 
 `tools/build.py` turns the corpus into this history in one pass: one commit per law, on the day it took effect. The same corpus always gives the same commit hashes. `tools/check_repo.py` reads every version back from git and compares it with the corpus. `tools/on.py` shows the law as it stood on any date. The corpus format is described in `tools/SCHEMA.md`.
 
@@ -48,13 +86,13 @@ When a law gives no date of its own, the default rule applies: No single commenc
 - Builder blob hashes (`git hash-object`): `build.py` `a4faa25af85facb64b956b372f6b528aafdd7ec1`, `check.py` `3e59cb6f05eccb94a9ec14431a7f6781221e83ef`, `on.py` `644a6c0857fbcc72562032b58d57aa113fee0641`.
 - Python 3.12.10; git version 2.46.0.windows.1.
 
-## Checks
+### Checks
 
 Not yet run for this build.
 
 No second build of this corpus has been compared yet.
 
-## Decisions made by hand
+### Decisions made by hand
 
 - Treaty actions are dated by the action date shown in the UN Treaty Collection; each date is one version credited to a law key untc-<date>.
 - Signature, ratification, accession (a), succession (d), acceptance (A), approval (AA) and formal confirmation (c) are copied as the Treaty Collection records them, under the participant name it uses.
@@ -63,7 +101,7 @@ No second build of this corpus has been compared yet.
 - Paragraphs: the PDF's hard line wraps were joined into one paragraph per line (a line of 90 or more characters continues on the next line); hyphenated line ends were joined without a space.
 - The Khmer original is authentic and is not in this repository; the English text is the Senate's own non-official translation.
 
-## What AI did and did not do
+### What AI did and did not do
 
 The scripts that read the sources and build this repository were written by Claude Code running Claude Opus 5.5 (`claude-opus-5-5`) under Lexifina's direction.
 

@@ -1,5 +1,7 @@
 # Cambodia: law history in git
 
+[ភាសាខ្មែរ](README.km.md)
+
 <picture>
 <source media="(prefers-color-scheme: dark)" srcset="data/effort-dark.svg">
 <img alt="Cambodian law in this repository: what it holds, changes by the year they took effect, completeness against the official sources, and the correctness of what is held" src="data/effort-light.svg" width="880">
@@ -9,20 +11,20 @@ The law of Cambodia as a git history: one file per provision, one commit per ver
 
 Part of [lexifina/global-law](https://github.com/lexifina/global-law), one git history for every country's law: this is Cambodia's national law, which global-law reads at `cambodia/national/acts/`.
 
-**What is in it now:** the Constitution, as amended to February 2008, in one version (its preamble, 158 articles and 7 additional provisions); 71 actions of Cambodia (25 signatures, 17 ratifications, 28 accessions and one acceptance) on 51 treaties deposited with the UN Secretary-General, from 1950 to 2026, in 50 dated versions; and a snapshot of Wikidata facts on the state, its courts and its legal texts. No statute is in it yet. Each folder's `README.md` lists its files; [`data/commits.csv`](data/commits.csv) lists every commit of the build.
+**What is in it now:** the Constitution (English, as amended to February 2008); the main codes (Civil, Criminal, Civil Procedure, Criminal Procedure), the Labour Law and other laws, royal decrees, sub-decrees, prakas and decisions, each as published, in Khmer where the published PDF carries real Khmer text and in English translation, being added from Open Development Cambodia's law records; UN treaty actions 1950-2026; and Wikidata facts. The layout is in [STRUCTURE.md](STRUCTURE.md); what is held back is in [REPRODUCE.md](REPRODUCE.md). Each folder's `README.md` lists its files; [`data/commits.csv`](data/commits.csv) lists every commit of the build.
 
-Each part is a folder: `constitution/` has one file per article (`constitution/art-036.md` is Article 36, on work and trade unions), with the preamble, the chapter headings and the additional provisions (`add-art-001.md` to `add-art-007.md`); `treaties/` has one file per treaty, named by its UN number (`treaty-iv-15.md` is the Convention on the Rights of Persons with Disabilities); `legal-system/` holds the Wikidata facts.
+Each part is a folder: `laws/<year>/<number>-<slug>/`, `royal-decrees/`, `sub-decrees/`, `prakas/` and `decisions/` hold one instrument per folder, with the Khmer text in `km/` and the English in `en/`, one file per article (`laws/2007/ns-rk-1207-030-civil-code/en/art-001.md`); `constitution/en/` has one file per article (`constitution/en/art-036.md` is Article 36, on work and trade unions), with the preamble, the chapter headings and the additional provisions (`add-art-001.md` to `add-art-007.md`); `treaties/` has one file per treaty, named by its UN number (`treaty-iv-15.md` is the Convention on the Rights of Persons with Disabilities); `legal-system/` holds the Wikidata facts.
 
-The text is in English: the Senate Secretariat General's own translation, which its foreword says has no official character. Only the Khmer text is authentic; it is not part of this record.
+The Constitution is in English: the Senate Secretariat General's own translation, which its foreword says has no official character. Only the Khmer text is authentic; English translations of other instruments are not official either.
 
 ## Questions as git commands
 
 | Question | Command |
 | --- | --- |
-| Every change to Article 36 of the Constitution | `git log -p --word-diff -- constitution/art-036.md` |
-| Which source wrote each line of Article 36? | `git blame constitution/art-036.md` |
+| Every change to Article 36 of the Constitution | `git log -p --word-diff -- constitution/en/art-036.md` |
+| Which source wrote each line of Article 36? | `git blame constitution/en/art-036.md` |
 | Every version of the Constitution, with the day each took effect | `git log --format="%h %(trailers:key=In-force,valueonly,separator=) %an" -- constitution ':!constitution/README.md'` |
-| Article 36 as in force on 1 January 2015 | `python tools/on.py 2015-01-01 constitution art-036` |
+| Article 36 as in force on 1 January 2015 | `python tools/on.py 2015-01-01 constitution en/art-036` |
 
 **Outside git**, we also host this record publicly, for free:
 
@@ -38,7 +40,7 @@ Both assistants read the record through the free Global law connector (MCP, `htt
 ```sh
 git clone --depth 1 https://github.com/lexifina/global-law && cd global-law
 python3 tools/countries.py add cambodia/national/acts
-python3 tools/law.py show 2026-01-01 cambodia/national/acts/constitution/art-036.md
+python3 tools/law.py show 2026-01-01 cambodia/national/acts/constitution/en/art-036.md
 ```
 
 Opened in Claude Code, Cursor, VS Code or Codex, the clone also starts a local MCP server with the same tools ([MCP.md](https://github.com/lexifina/global-law/blob/main/MCP.md)).
@@ -63,9 +65,9 @@ Each day's treaty actions are credited to that day's batch (`UN Treaty Collectio
 
 ## What it does not show
 
-- **Statutes.** No law, royal decree, sub-decree or other regulation is here yet; the only law text is the Constitution.
+- **Khmer text set in legacy fonts or scanned.** Many published Khmer PDFs use Limon/ABC fonts or have no text layer; those are held (no OCR), so those instruments appear only in English, or not at all. Circulars, instructions, notifications, letters, policies and plans are left out.
 - **Amendments after February 2008**, among them those of 2014, 2018 and 2022, and any history of the Constitution before that edition.
-- **The Khmer text**, the only authentic one.
+- **Consolidated texts.** Each instrument is filed as published; amending laws are their own folders, not merged into the law they amend.
 - **Treaty texts, and treaties not deposited with the UN Secretary-General.** Only the names, kinds of action and dates are copied.
 - **Case law.**
 
@@ -75,11 +77,12 @@ Each day's treaty actions are credited to that day's batch (`UN Treaty Collectio
 | --- | --- | --- | --- |
 | Senate Secretariat General, hosted by the [Ministry of Foreign Affairs and International Cooperation](https://www.mfaic.gov.kh) | The Constitution, English translation (March 2008) | no, one edition | Read from the Internet Archive capture of 2 November 2021 |
 | [United Nations Treaty Collection](https://treaties.un.org) | Treaty actions (multilateral treaties deposited with the Secretary-General) | yes, each action with its day | Facts only: treaty names, kinds of action, dates |
+| [Open Development Cambodia](https://data.opendevelopmentcambodia.net/laws_record) | Laws, codes, royal decrees, sub-decrees, prakas, decisions: Khmer and English PDFs | no, each instrument as published | Records CC BY-SA 4.0 or unspecified; the texts themselves are excluded from copyright (Law on Copyright, 2003, Art. 10) |
 | [Wikidata](https://www.wikidata.org/wiki/Q424) | Facts on the state, its courts and legal texts | no, one snapshot | CC0 1.0 |
 
 ## Licence
 
-See [`LICENSE`](LICENSE). The Constitution and translations of it are not protected by copyright in Cambodia (Law on Copyright and Related Rights, 2003, Article 10(a) and (d)); the treaty entries are facts, and Wikidata is CC0 1.0. The history, commit messages, tables and tools are CC0 1.0.
+See [`LICENSE`](LICENSE). Laws, royal decrees, sub-decrees, other regulations and translations of them are not protected by copyright in Cambodia (Law on Copyright and Related Rights, 2003, Article 10(a) and (d)); the treaty entries are facts, and Wikidata is CC0 1.0. The history, commit messages, tables and tools are CC0 1.0.
 
 No AI model wrote, translated or corrected legal text; the scripts were written by an AI model (see [`REPRODUCE.md`](REPRODUCE.md)).
 

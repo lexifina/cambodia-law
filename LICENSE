@@ -1,19 +1,32 @@
-The legal text is the Constitution of the Kingdom of Cambodia (English translation compiled by the Secretariat General of the Senate, March 2008),
-hosted by the Ministry of Foreign Affairs and International Cooperation, Cambodia (mfaic.gov.kh). The bytes were read from the Internet Archive capture of 2 November 2021.
+Lexifina's own contributions to this repository (the arrangement of the history, the commit messages, the
+tables, STRUCTURE.md, REPRODUCE.md and the tools) are dedicated to the public domain under CC0 1.0 Universal:
+https://creativecommons.org/publicdomain/zero/1.0/
 
-The Constitution and translations of it are not protected by copyright in Cambodia. Law on Copyright and Related Rights (2003), Article 10:
+The legal texts are not protected by copyright in Cambodia. Law on Copyright and Related Rights (2003), Article 10:
   "The following works shall not be fallen under any protection by this law:
    a- Constitution, Law, Royal Decree, Sub-Decree, and other Regulations.
    ...
    d- Translation of those materials mentioned in the preceding paragraphs (a), (b), and (c) of this article."
 
-Changes made by Lexifina: the PDF's line wraps were joined into one paragraph per line and the text was divided into one file per article.
-The wording was not changed. Neither the Senate nor the Ministry endorses this repository.
+Each source's own terms:
 
-The treaty facts are taken from the United Nations Treaty Collection (https://treaties.un.org/), retrieved 30 October 2026:
-treaty names, kinds of action and dates only. The Treaty Collection's robots.txt (Crawl-delay: 2) was obeyed.
+1. Open Development Cambodia (https://data.opendevelopmentcambodia.net/laws_record), the source of the laws,
+   codes, royal decrees, sub-decrees, prakas and decisions in laws/, royal-decrees/, sub-decrees/, prakas/,
+   decisions/ and constitution-texts/. Each record states its own licence: most are "CC-BY-SA-4.0"
+   (https://creativecommons.org/licenses/by-sa/4.0/) or unspecified; a few are CC BY 4.0 or CC BY 3.0 IGO. Where
+   a record's licence applies to anything beyond the legal text itself, this repository is offered under the same
+   terms with this attribution: "Open Development Cambodia (ODC), https://opendevelopmentcambodia.net". Each
+   instrument's README.md names its ODC record. ODC's terms of use disclaim liability for reliance on its
+   information. The texts are taken from the PDFs' own text layers, without OCR or correction. Neither ODC nor the
+   Royal Government of Cambodia endorses this repository.
 
-The legal-system facts are from Wikidata (https://www.wikidata.org/), released under CC0 1.0 Universal.
+2. The Constitution of the Kingdom of Cambodia (English translation compiled by the Secretariat General of the
+   Senate, March 2008), hosted by the Ministry of Foreign Affairs and International Cooperation (mfaic.gov.kh),
+   read from the Internet Archive capture of 2 November 2021. Changes made by Lexifina: the PDF's line wraps were
+   joined into one paragraph per line and the text was divided into one file per article (constitution/en/).
+   The wording was not changed. Neither the Senate nor the Ministry endorses this repository.
 
-Lexifina's own contributions (the arrangement of the history, the commit messages, the tables and the
-tools) are dedicated to the public domain under CC0 1.0 Universal: https://creativecommons.org/publicdomain/zero/1.0/
+3. The United Nations Treaty Collection (https://treaties.un.org/), retrieved 30 October 2026: treaty names,
+   kinds of action and dates only (facts). The Treaty Collection's robots.txt (Crawl-delay: 2) was obeyed.
+
+4. Wikidata (https://www.wikidata.org/), released under CC0 1.0 Universal.
