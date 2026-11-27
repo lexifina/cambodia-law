@@ -63,6 +63,15 @@ more). It is filed like the ODC instruments, under `en/`, plus `agreements/<year
 FAOLEX's date of the text (`In-force-basis: date-of-text`; FAOLEX records no separate entry into force for them),
 with `Source-status: secondary copy (FAOLEX, ...)`.
 
+**WIPO Lex.** The 34 records on WIPO Lex's Cambodia profile (`kh_wipo.py`): each record's dates and English PDF.
+Used on the same terms as FAOLEX (text layer only, not already in the repository, not a consolidated "amended up
+to" text), dated on WIPO Lex's entry-into-force date (`In-force-basis: entry-into-force`) or else its
+promulgation or adoption date, with `Source-status: secondary copy (WIPO Lex, ...)`.
+
+**Unreadable layers.** A FAOLEX or WIPO Lex text is held when its layer is mostly unreadable (more than 1.5% stray
+symbols, or more than 10% one-letter words: poor OCR, or Khmer set in a legacy font showing as Latin letters beside
+the English). Fourteen FAOLEX texts pushed before this check were taken out again by `Kind: correction` commits.
+
 **Case law.** Decisions, orders and judgments of the Extraordinary Chambers in the Courts of Cambodia are in the
 separate repository `lexifina/cambodia-law-caselaw` (private), built from the ECCC's public judicial archive.
 
