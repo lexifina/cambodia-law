@@ -47,8 +47,24 @@ appends the commits to `main` with `git fast-import` and pushes fast-forward onl
 `git ls-remote`. The first commit of this build is a pure rename of `constitution/*.md` to `constitution/en/`.
 
 **Held** (counts at the last build are in the runner's state): Khmer PDFs in legacy fonts; scans; records with no
-Khmer or English PDF on ODC's hosts; records without a date. **Case law**: none is published openly; the
-Constitutional Council's site (ccc.gov.kh) refuses this machine, so there is no case-law repository.
+Khmer or English PDF on ODC's hosts; records without a date. **Case law**: the domestic courts publish none
+openly, and the Constitutional Council's site (ccc.gov.kh) refuses this machine; the ECCC's decisions are in
+`lexifina/cambodia-law-caselaw` (see below).
+
+## FAOLEX secondary copies (from 2026-11-27)
+
+**Source.** FAOLEX record pages for Cambodia (`-khm-` in FAOLEX's public sitemaps: 385 records; policies,
+strategies and plans left out by name, 248 read), each record's JSON (`prerendered-document`) and its full-text PDFs
+on `faolex.fao.org/docs/pdf/`, one request at a time about a second apart (`kh_faolex.py`). A record is used only
+when it is a law, code, royal decree, sub-decree, prakas, decision or agreement, has a full `date_of_text`, has an
+English PDF with a text layer (no OCR of our own; a scan's own layer is marked `Text-source: publisher OCR`), and is
+not already in the repository from Open Development Cambodia (same year within one, title words overlapping 60% or
+more). It is filed like the ODC instruments, under `en/`, plus `agreements/<year>/` for agreements, dated at noon on
+FAOLEX's date of the text (`In-force-basis: date-of-text`; FAOLEX records no separate entry into force for them),
+with `Source-status: secondary copy (FAOLEX, ...)`.
+
+**Case law.** Decisions, orders and judgments of the Extraordinary Chambers in the Courts of Cambodia are in the
+separate repository `lexifina/cambodia-law-caselaw` (private), built from the ECCC's public judicial archive.
 
 ## Constitution, treaties and Wikidata (first build, 2026-10-30)
 

@@ -11,7 +11,7 @@ The law of Cambodia as a git history: one file per provision, one commit per ver
 
 Part of [lexifina/global-law](https://github.com/lexifina/global-law), one git history for every country's law: this is Cambodia's national law, which global-law reads at `cambodia/national/acts/`.
 
-**What is in it now:** the Constitution (English, as amended to February 2008); the main codes (Civil, Criminal, Civil Procedure, Criminal Procedure), the Labour Law and other laws, royal decrees, sub-decrees, prakas and decisions, each as published, in Khmer where the published PDF carries real Khmer text and in English translation, being added from Open Development Cambodia's law records; UN treaty actions 1950-2026; and Wikidata facts. The layout is in [STRUCTURE.md](STRUCTURE.md); what is held back is in [REPRODUCE.md](REPRODUCE.md). Each folder's `README.md` lists its files; [`data/commits.csv`](data/commits.csv) lists every commit of the build.
+**What is in it now:** the Constitution (English, as amended to February 2008); the main codes (Civil, Criminal, Civil Procedure, Criminal Procedure), the Labour Law and other laws, royal decrees, sub-decrees, prakas and decisions, each as published, in Khmer where the published PDF carries real Khmer text and in English translation, being added from Open Development Cambodia's law records, with English texts from FAOLEX (FAO) where ODC has none; UN treaty actions 1950-2026; and Wikidata facts. The layout is in [STRUCTURE.md](STRUCTURE.md); what is held back is in [REPRODUCE.md](REPRODUCE.md). Each folder's `README.md` lists its files; [`data/commits.csv`](data/commits.csv) lists every commit of the build.
 
 Each part is a folder: `laws/<year>/<number>-<slug>/`, `royal-decrees/`, `sub-decrees/`, `prakas/` and `decisions/` hold one instrument per folder, with the Khmer text in `km/` and the English in `en/`, one file per article (`laws/2007/ns-rk-1207-030-civil-code/en/art-001.md`); `constitution/en/` has one file per article (`constitution/en/art-036.md` is Article 36, on work and trade unions), with the preamble, the chapter headings and the additional provisions (`add-art-001.md` to `add-art-007.md`); `treaties/` has one file per treaty, named by its UN number (`treaty-iv-15.md` is the Convention on the Rights of Persons with Disabilities); `legal-system/` holds the Wikidata facts.
 
@@ -69,7 +69,7 @@ Each day's treaty actions are credited to that day's batch (`UN Treaty Collectio
 - **Amendments after February 2008**, among them those of 2014, 2018 and 2022, and any history of the Constitution before that edition.
 - **Consolidated texts.** Each instrument is filed as published; amending laws are their own folders, not merged into the law they amend.
 - **Treaty texts, and treaties not deposited with the UN Secretary-General.** Only the names, kinds of action and dates are copied.
-- **Case law.**
+- **Case law.** The decisions of the Extraordinary Chambers in the Courts of Cambodia are in a separate repository, `lexifina/cambodia-law-caselaw`; the domestic courts publish none openly.
 
 ## Sources
 
@@ -78,6 +78,7 @@ Each day's treaty actions are credited to that day's batch (`UN Treaty Collectio
 | Senate Secretariat General, hosted by the [Ministry of Foreign Affairs and International Cooperation](https://www.mfaic.gov.kh) | The Constitution, English translation (March 2008) | no, one edition | Read from the Internet Archive capture of 2 November 2021 |
 | [United Nations Treaty Collection](https://treaties.un.org) | Treaty actions (multilateral treaties deposited with the Secretary-General) | yes, each action with its day | Facts only: treaty names, kinds of action, dates |
 | [Open Development Cambodia](https://data.opendevelopmentcambodia.net/laws_record) | Laws, codes, royal decrees, sub-decrees, prakas, decisions: Khmer and English PDFs | no, each instrument as published | Records CC BY-SA 4.0 or unspecified; the texts themselves are excluded from copyright (Law on Copyright, 2003, Art. 10) |
+| [FAOLEX](https://www.fao.org/faolex/) (FAO) | Laws, sub-decrees, prakas and agreements on land, forests, fisheries, water, environment and food: English PDFs | no, each instrument as published | Secondary copy, used only where ODC has no text; FAO terms: non-commercial reuse with credit |
 | [Wikidata](https://www.wikidata.org/wiki/Q424) | Facts on the state, its courts and legal texts | no, one snapshot | CC0 1.0 |
 
 ## Licence

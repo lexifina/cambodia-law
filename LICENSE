@@ -30,3 +30,10 @@ Each source's own terms:
    kinds of action and dates only (facts). The Treaty Collection's robots.txt (Crawl-delay: 2) was obeyed.
 
 4. Wikidata (https://www.wikidata.org/), released under CC0 1.0 Universal.
+
+5. FAOLEX, the legislative database of the Food and Agriculture Organization of the United Nations
+   (https://www.fao.org/faolex/), the source of the English texts whose commits carry
+   "Source-status: secondary copy (FAOLEX, ...)" (from 2026-11-27). FAO terms: non-commercial reuse of FAOLEX
+   content is allowed with credit to FAOLEX/FAO. Credit: "FAOLEX, Food and Agriculture Organization of the United
+   Nations". The texts are FAO's copies (mostly unofficial English translations); the FAO does not endorse this
+   repository.

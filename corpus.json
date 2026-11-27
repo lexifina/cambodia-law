@@ -22,10 +22,11 @@
   "has_future_branch": false,
   "author": "the instrument itself (its kind and number)",
   "citation": {
-    "file": "((?:constitution-texts|laws|royal-decrees|sub-decrees|prakas|decisions)/[0-9]{4}/[^/]+|constitution)/(?:km|en)/art-0*([0-9]+)\\.md",
+    "file": "((?:constitution-texts|laws|royal-decrees|sub-decrees|prakas|decisions|agreements)/[0-9]{4}/[^/]+|constitution)/(?:km|en)/art-0*([0-9]+)\\.md",
     "cites": "(Article|មាត្រា)\\s*{n}\\b"
   },
   "sources": [
-    "https://data.opendevelopmentcambodia.net/laws_record"
+    "https://data.opendevelopmentcambodia.net/laws_record",
+    "https://www.fao.org/faolex/"
   ]
 }
