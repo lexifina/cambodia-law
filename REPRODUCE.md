@@ -146,6 +146,15 @@ The scripts that read the sources and build this repository were written by Clau
 
 No model wrote, translated or corrected legal text. No model runs at build time. Every word of law in this repository comes from the official sources above.
 
+## Laws read by OCR (from 2026-12-08)
+
+The laws (kinds law, code, amendments) that Open Development Cambodia lists but the steps above left out are added by
+`scripts/khfleet/kh_fleet.py` (Lexifina tooling). The Khmer PDF's text layer is used when it is real Khmer Unicode;
+otherwise each page is rendered at 300 dpi and read by Tesseract 5.4 with the tessdata_best `khm` model (English
+translations: text layer, else `eng`), not corrected. Commits carry `Text: ocr` and `Text-source: OCR (...)` and the
+PDF's `Source-sha256`. Folders, dates and articles follow the rules above; a text whose articles cannot be found in
+sequence is filed whole as `text.md`.
+
 The commit messages are written by `build.py` from the source data.
 
 Model use at data-build time:

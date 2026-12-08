@@ -29,8 +29,9 @@ Each instrument folder holds:
 The Khmer text is taken from the publisher's PDF text layer. Where that PDF is set in a Limon-family legacy font
 (its text layer is Latin letters standing for Khmer glyphs), each run of Limon-font text is converted to Khmer
 Unicode with a fixed character table, in its own commit with the trailer `Text-source: legacy-font conversion`
-(see REPRODUCE.md). PDFs in other legacy fonts (ABC and others) and scans with no text layer are held, not OCRed;
-their instrument appears only through its English translation when there is one.
+(see REPRODUCE.md). Laws (`laws/`) whose Khmer PDF is a scan or in another legacy font (ABC and others) are read by OCR (Tesseract 5.4,
+Khmer model, from 2026-12-08), uncorrected, with the trailer `Text-source: OCR (...)`; other kinds of instrument in
+those PDFs are held and appear only through their English translation when there is one.
 
 ## Dates
 
