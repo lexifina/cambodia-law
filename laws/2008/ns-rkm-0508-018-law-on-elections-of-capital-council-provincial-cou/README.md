@@ -10,3 +10,4 @@
 - Record: <https://data.opendevelopmentcambodia.net/laws_record/law-on-elections-of-capital-council-provincial-council-municipal-council-district-council-and-khan->
 
 - `en/`: English translation (not official; only the Khmer text is authentic), from <https://data.opendevelopmentmekong.net/dataset/23bfffab-7e72-44fc-8bdc-2d9203e236a0/resource/87328403-1e11-4259-8f0a-cc425b4b4b3c/download/2008-law-on-sub-national-councils-election-eng.pdf>
+- Also recorded as: <https://data.opendevelopmentcambodia.net/laws_record/law-on-the-election-of-capitalprovincial-municipalitydistrictkhan-councils>
